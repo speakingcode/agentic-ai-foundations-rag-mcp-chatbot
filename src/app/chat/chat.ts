@@ -1,12 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ChatMessage } from '../chatMessage/chatMessageInterface';
 
-export interface ChatMessage {
-  id: number;
-  message: string;
-  sender: 'user' | 'bot';
-  modelName?: string;
-}
 
 @Component({
   imports: [FormsModule],
