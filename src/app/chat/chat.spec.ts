@@ -25,8 +25,8 @@ describe('Chat', () => {
 
   it('should render user messages on the right and bot messages on the left', async () => {
     component.history.set([
-      { id: '1', role: 'user', content: 'Hello there' },
-      { id: '2', role: 'bot', content: 'Hi! How can I help?' },
+      { id: 1, sender: 'user', message: 'Hello there' },
+      { id: 2, sender: 'bot', message: 'Hi! How can I help?' },
     ]);
     fixture.detectChanges();
     await fixture.whenStable();

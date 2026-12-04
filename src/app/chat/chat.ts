@@ -2,9 +2,10 @@ import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 export interface ChatMessage {
-  id: string;
-  role: 'user' | 'bot';
-  content: string;
+  id: number;
+  message: string;
+  sender: 'user' | 'bot';
+  modelName?: string;
 }
 
 @Component({
@@ -31,9 +32,9 @@ export class Chat {
     this.history.update((items) => [
       ...items,
       {
-        id: `msg-${++this.nextMessageId}`,
-        role: 'user',
-        content: trimmed,
+        id: ++this.nextMessageId,
+        sender: 'user',
+        message: trimmed,
       },
     ]);
     this.message.set('');
