@@ -32,25 +32,22 @@
         aria-relevant="additions"
       >
         @for (item of history(); track item.id) {
-          @if (item.sender === 'user') {
-            <div class="flex justify-end">
-              <div
-                class="max-w-[85%] rounded-2xl rounded-br-sm bg-teal-700 px-4 py-2.5 text-sm leading-relaxed break-words text-white shadow-sm sm:max-w-[75%] sm:text-base md:max-w-[70%]"
-              >
-                <span class="sr-only">You: </span>
-                {{ item.message }}
-              </div>
+          <div class="flex"
+          [class.justify-end]="item.sender === 'user'"
+          [class.justify-start]="item.sender === 'bot'">
+            <div
+              class="max-w-[85%] rounded-2xl rounded-br-sm bg-teal-700 px-4 py-2.5 text-sm leading-relaxed break-words text-white shadow-sm sm:max-w-[75%] sm:text-base md:max-w-[70%]"
+            >
+              <span class="sr-only">
+                @if(item.sender === 'user') {
+                  You: 
+                } @else {
+                  Bot: 
+                }
+              </span>
+              {{ item.message }}
             </div>
-          } @else {
-            <div class="flex justify-start">
-              <div
-                class="max-w-[85%] rounded-2xl rounded-bl-sm border border-zinc-700/60 bg-zinc-800 px-4 py-2.5 text-sm leading-relaxed break-words text-zinc-100 shadow-sm sm:max-w-[75%] sm:text-base md:max-w-[70%]"
-              >
-                <span class="sr-only">Assistant: </span>
-                {{ item.message }}
-              </div>
-            </div>
-          }
+          </div>
         } @empty {
           @if (!loading()) {
             <div class="flex flex-1 flex-col items-center justify-center px-4 py-12 text-center">
