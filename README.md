@@ -57,3 +57,24 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+# chat app creation prompt
+Create an HTML template for a modern, dark-themed chat UI using Angular and Tailwind CSS.
+The layout should be a full-screen, single-column chat window with a very dark background and large rounded corners.
+Key features:
+Framework: Use Angular's new @for/@if control flow and manage state with Signals (history(), loading(), error(), message()).
+Header: Include a teal chat icon, a main title "Technyks AI Chat", and a subtitle "Your AI assistant".
+Chat History:
+Display a list of messages from the history() signal in a scrollable area.
+User messages should be on the right with a teal background.
+Bot messages should be on the left with a gray background.
+Show a pulsing "Bot is typing..." indicator on the left when the loading() signal is true after a user message, and at its bottom show a skeleton text.
+Display a "start the conversation" message when the history is empty.
+Make the design responsive in all devices
+
+Input Form:
+A rounded text input field bound to a message() signal.
+A circular, teal send button with a paper plane icon.
+The form should be disabled when loading() is true.
+
+Note: make changes in chat component already created within app folder, tailwind css and bootstrap icons are already integrated. Follow angular standalone approach for latest version

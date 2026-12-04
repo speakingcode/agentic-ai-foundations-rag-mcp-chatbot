@@ -1,9 +1,48 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+export interface ChatMessage {
+  id: string;
+  role: 'user' | 'bot';
+  content: string;
+}
 
 @Component({
-  imports: [],
+  imports: [FormsModule],
   selector: 'app-chat',
   styleUrl: './chat.scss',
   templateUrl: './chat.html',
 })
-export class Chat {}
+export class Chat {
+  readonly history = signal<ChatMessage[]>([]);
+  readonly loading = signal(false);
+  readonly error = signal<string | null>(null);
+  readonly message = signal('');
+
+  private nextMessageId = 0;
+
+  sendMessage(): void {
+    const trimmed = this.message().trim();
+    if (!trimmed || this.loading()) {
+      return;
+    }
+
+    this.error.set(null);
+    this.history.update((items) => [
+      ...items,
+      {
+        id: `msg-${++this.nextMessageId}`,
+        role: 'user',
+        content: trimmed,
+      },
+    ]);
+    this.message.set('');
+    this.loading.set(true);
+
+    // TODO: Call chat backend service and reset loading to false when the response completes.
+  }
+
+  dismissError(): void {
+    this.error.set(null);
+  }
+}
